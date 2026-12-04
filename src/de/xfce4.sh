@@ -23,7 +23,6 @@ function install_xfce() {
         xdg-desktop-portal-xapp
         xdg-user-dirs-gtk
         network-manager-applet
-        xfce4-notifyd
         gnome-keyring
         mugshot
         xdg-user-dirs
@@ -37,7 +36,6 @@ function install_xfce() {
         gvfs-smb
         lightdm
         lightdm-slick-greeter
-        network-manager-applet
         parole
         ristretto
         thunar-archive-plugin

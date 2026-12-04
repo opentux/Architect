@@ -29,7 +29,6 @@ function install_gnome() {
         gvfs-nfs
         gvfs-smb
         nautilus
-        nautilus-sendto
         sushi
         showtime
         xdg-user-dirs-gtk
@@ -48,5 +47,5 @@ function install_gnome() {
     exec_log "gsettings set org.gnome.desktop.peripherals.keyboard numlock-state true" "$(eval_gettext "Enabling numlock on startup")"
 
     # Disable GDM rules to unlock Wayland
-    exec_log "sudo ln -s /dev/null /etc/udev/rules.d/61-gdm.rules" "$(eval_gettext "Disable GDM rules to unlock Wayland")"
+    exec_log "sudo ln -sf /dev/null /etc/udev/rules.d/61-gdm.rules" "$(eval_gettext "Disable GDM rules to unlock Wayland")"
 }

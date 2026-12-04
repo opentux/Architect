@@ -8,8 +8,6 @@ function amd_drivers() {
         lib32-vulkan-radeon
         vulkan-icd-loader
         lib32-vulkan-icd-loader
-        libva-mesa-driver
-        lib32-libva-mesa-driver
         vulkan-mesa-layers
     "
 

@@ -55,9 +55,6 @@ vm.dirty_writeback_centisecs = 1500
 # Disable NMI watchdog
 kernel.nmi_watchdog = 0
 
-# Enable the sysctl setting kernel.unprivileged_userns_clone to allow normal users to run unprivileged containers.
-kernel.unprivileged_userns_clone = 1
-
 # To hide any kernel messages from the console
 kernel.printk = 3 3 3 3
 
@@ -74,8 +71,8 @@ net.core.netdev_max_backlog = 4096
 # Set size of file handles and inode cache
 fs.file-max = 2097152
 
-# Disable Intel split-lock
-kernel.split_lock_mitigate = 0
+# Disable Intel split-lock (ignored if unsupported by CPU)
+-kernel.split_lock_mitigate = 0
 EOF
 " "$(eval_gettext "Applying sysctl memory and kernel performance tweaks")"
 

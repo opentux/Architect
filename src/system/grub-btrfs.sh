@@ -15,7 +15,13 @@ function grub-btrfs() {
         # Enable the grub-btrfsd daemon, which generates GRUB entries for Timeshift snapshots
         exec_log "sudo systemctl enable grub-btrfsd" "$(eval_gettext "Enable grub-btrfsd")"
 
-        # Modify the grub-btrfsd systemd unit to use Timeshift's snapshot directory automatically
-        exec_log "sudo sed -i 's|ExecStart=/usr/bin/grub-btrfsd --syslog /.snapshots|ExecStart=/usr/bin/grub-btrfsd --syslog --timeshift-auto|' /etc/systemd/system/multi-user.target.wants/grub-btrfsd.service" "$(eval_gettext "setup grub-btrfsd for timeshift")"
+        # Configure grub-btrfsd systemd drop-in to use Timeshift's snapshot directory automatically
+        exec_log "sudo mkdir -p /etc/systemd/system/grub-btrfsd.service.d" "$(eval_gettext "Creating grub-btrfsd drop-in directory")"
+        exec_log "sudo tee /etc/systemd/system/grub-btrfsd.service.d/override.conf > /dev/null << 'EOF'
+[Service]
+ExecStart=
+ExecStart=/usr/bin/grub-btrfsd --syslog --timeshift-auto
+EOF" "$(eval_gettext "setup grub-btrfsd for timeshift")"
+        exec_log "sudo systemctl daemon-reload" "$(eval_gettext "Reloading systemd daemon")"
     fi
 }

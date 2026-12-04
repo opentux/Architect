@@ -12,8 +12,6 @@ function intel_drivers() {
         intel-gmmlib
         onevpl-intel-gpu
         vulkan-mesa-layers
-        libva-mesa-driver
-        lib32-libva-mesa-driver
     "
 
     install_lst "${inlst}"

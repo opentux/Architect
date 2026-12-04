@@ -114,12 +114,14 @@ function nvidia_drivers() {
         "$(eval_gettext "Enabling NVIDIA suspend/resume services")"
 
     # Conditionally enable nvidia-powerd if on laptop and GPU is not Turing
-    local device_type
-    device_type="$(cat /sys/devices/virtual/dmi/id/chassis_type)"
-    if ((device_type >= 8 && device_type <= 11)); then
-        if ! lspci -d "10de:*:030x" -vm | grep -q 'Device:\s*TU'; then
-            exec_log "sudo systemctl enable nvidia-powerd.service" \
-                "$(eval_gettext "Enabling NVIDIA PowerD for supported laptop GPU")"
+    if [[ -r /sys/devices/virtual/dmi/id/chassis_type ]]; then
+        local device_type
+        device_type="$(cat /sys/devices/virtual/dmi/id/chassis_type)"
+        if ((device_type >= 8 && device_type <= 11)); then
+            if ! lspci -d "10de:*:030x" -vm | grep -q 'Device:\s*TU'; then
+                exec_log "sudo systemctl enable nvidia-powerd.service" \
+                    "$(eval_gettext "Enabling NVIDIA PowerD for supported laptop GPU")"
+            fi
         fi
     fi
 

@@ -5,6 +5,8 @@
 
 A post-install script designed to set up a complete and ready-to-use **Arch Linux system** right after using `archinstall`. Optimized for **gamers**, this script provides modular configuration options, minimal bloat, and performance in mind.
 
+> 🔄 **Maintained Fork:** This repository is a maintained fork of [Cardiacman13/Architect](https://github.com/Cardiacman13/Architect), updated to keep compatibility with current Arch Linux packages and kernel versions while preserving the original script structure.
+
 ---
 
 > ⚠️ **DISCLAIMER**  
@@ -21,14 +23,18 @@ A post-install script designed to set up a complete and ready-to-use **Arch Linu
 > > 
 > 🧠 **Note:** If you are using an **NVIDIA GPU**, it must be from the **16xx (Turing) series or newer** to use the **`nvidia-open-dkms`** driver (open kernel modules).  
 >  
-> If you own a **Pascal GTX 10xx** or an **older GPU** (e.g., **Maxwell**, **Kepler**, or earlier such as **GTX 9xx / 8xx / 7xx**), you need the **nvidia-580xx-dkms* from the AUR. [NVIDIA 590 driver drops Pascal and lower support](https://archlinux.org/news/nvidia-590-driver-drops-pascal-support-main-packages-switch-to-open-kernel-modules/)
+> If you own a **Pascal GTX 10xx** or an **older GPU** (e.g., **Maxwell**, **Kepler**, or earlier such as **GTX 9xx / 8xx / 7xx**), you need the **nvidia-580xx-dkms** from the AUR. [NVIDIA 590 driver drops Pascal and lower support](https://archlinux.org/news/nvidia-590-driver-drops-pascal-support-main-packages-switch-to-open-kernel-modules/)
+>
+> 💻 **Virtualization Note:**
+> - **VirtualBox:** On Linux 6.12+, KVM locks hardware virtualization extensions at boot. This script automatically adds `/etc/modprobe.d/kvm.conf` (`options kvm enable_virt_at_load=0`) so VirtualBox and KVM can coexist after a reboot.
+> - **Virt-Manager (QEMU/KVM):** Configured with modular `libvirt` sockets (`virtqemud`, `virtnetworkd`, etc.), `nftables`, and the `default` NAT network enabled automatically.
 ---
 
 ## ⚙️ Installation Command
 
 ```bash
 sudo pacman -S --needed git base-devel \
-  && git clone https://github.com/Cardiacman13/Architect.git ~/Architect \
+  && git clone https://github.com/opentux/Architect.git ~/Architect \
   && cd ~/Architect \
   && chmod +x ./architect.sh \
   && ./architect.sh
@@ -53,11 +59,11 @@ At the end of the script, you can delete the ~/Architect folder.
 3. **Scheduler Optimization** — Low Latency Scheduler for Gaming and Desktop.
 4. **Zram Install and Configuration** — Better settings for Zram
 5. **GPU Configuration** — NVIDIA/AMD/Intel setup.
-6. **AUR Support** — Install `yay` or `paru`, depending on your preference.
-7. **Dependencies & Multimedia Codecs** — Installation of essential environment tools (fonts, codecs, system utilities).
+6. **AUR Support** — Install `yay` (`yay-bin`) or `paru` (`paru-bin`), depending on your preference.
+7. **Dependencies & Multimedia Codecs** — Installation of essential environment tools (fonts, codecs, FUSE 2/3 for AppImages, system utilities).
 8. **Shell Configuration** — Optional setup and customization of Fish, or Zsh.
 9. **Optional Components** — Printers, Firewall, Bluetooth, Sound, etc.
-10. **Extra Software** — Browsers, games, apps, media tools, and more.
+10. **Extra Software** — Browsers, games (`prismlauncher`, Steam, Lutris, Heroic...), virtualization (VirtualBox / Virt-Manager), media tools (`vlc` with `vlc-plugins-all`), and more.
 
 ---
 
@@ -72,6 +78,8 @@ At the end of the script, you can delete the ~/Architect folder.
 # 🚀 SCRIPT ARCHITECT
 
 Un script post-installation pour **Arch Linux**, destiné à configurer rapidement un système propre après `archinstall`. Pensé pour les joueurs recherchant **performance, minimalisme et flexibilité**.
+
+> 🔄 **Fork maintenu :** Ce dépôt est un fork maintenu de [Cardiacman13/Architect](https://github.com/Cardiacman13/Architect), mis à jour pour assurer la compatibilité avec les versions actuelles d'Arch Linux tout en conservant la structure d'origine.
 
 ---
 
@@ -89,7 +97,11 @@ Un script post-installation pour **Arch Linux**, destiné à configurer rapideme
 > > 
 > 🧠 **Remarque :** Si vous utilisez un **GPU NVIDIA**, il doit appartenir à la série **16xx (Turing) ou plus récente** pour pouvoir utiliser le pilote **`nvidia-open-dkms`** (modules open source du noyau).  
 >
-> Si vous possédez une carte graphique **Pascal GTX 10xx** ou plus ancienne (par exemple **Maxwell**, **Kepler**, etc. comme les **GTX 9xx / 8xx / 7xx**), vous devez utiliser le **pilote nvidia-580xx-dkms** à la place disponible dans le AUR.[Le driver NVIDIA 590 abandonne le support de Pascal et des versions antérieures](https://archlinux.fr/accueil/le-driver-nvidia-590-abandonne-le-support-de-pascal-et-des-versions-anterieures-les-paquets-principaux-passent-aux-modules-open)
+> Si vous possédez une carte graphique **Pascal GTX 10xx** ou plus ancienne (par exemple **Maxwell**, **Kepler**, etc. comme les **GTX 9xx / 8xx / 7xx**), vous devez utiliser le **pilote nvidia-580xx-dkms** à la place disponible dans le AUR. [Le driver NVIDIA 590 abandonne le support de Pascal et des versions antérieures](https://archlinux.fr/accueil/le-driver-nvidia-590-abandonne-le-support-de-pascal-et-des-versions-anterieures-les-paquets-principaux-passent-aux-modules-open)
+>
+> 💻 **Note Virtualisation :**
+> - **VirtualBox :** Depuis Linux 6.12+, KVM réserve les extensions de virtualisation dès le démarrage. Le script ajoute automatiquement `/etc/modprobe.d/kvm.conf` (`options kvm enable_virt_at_load=0`) afin que VirtualBox et KVM puissent cohabiter après redémarrage.
+> - **Virt-Manager (QEMU/KVM) :** Configuré avec les sockets modulaires `libvirt` (`virtqemud`, `virtnetworkd`, etc.), `nftables` et l'activation automatique du réseau NAT `default`.
 
 ---
 
@@ -105,7 +117,7 @@ Un script post-installation pour **Arch Linux**, destiné à configurer rapideme
 
 ```bash
 sudo pacman -S --needed git base-devel \
-  && git clone https://github.com/Cardiacman13/Architect.git ~/Architect \
+  && git clone https://github.com/opentux/Architect.git ~/Architect \
   && cd ~/Architect \
   && chmod +x ./architect.sh \
   && ./architect.sh
@@ -126,11 +138,11 @@ sudo pacman -S --needed git base-devel \
 3. **optimisation du scheduler** — Ordonnanceur Faible Latence Pour Jeux et Bureau.
 4. **Zram installation et Configuration** — Amélioration de la configuration de Zram.
 5. **Configuration GPU** — Support complet pour NVIDIA, AMD, Intel.
-6. **Support AUR** — Installe `yay` ou `paru`.
-7. **Dépendances et Codecs multimédia** — Installation de l'environnement de base (polices, codecs, outils systèmes).
-8. **Configuration du Shell** — Installation et personnalisation optionelle et au choix de Fish ou Zsh.
+6. **Support AUR** — Installe `yay` (`yay-bin`) ou `paru` (`paru-bin`).
+7. **Dépendances et Codecs multimédia** — Installation de l'environnement de base (polices, codecs, FUSE 2/3 pour les AppImages, outils systèmes).
+8. **Configuration du Shell** — Installation et personnalisation optionnelle et au choix de Fish ou Zsh.
 9. **Composants Optionnels** — Imprimantes, Firewall, Bluetooth, Audio, etc.
-10. **Installation de Logiciels** — Navigateur, multimédia, développement, .
+10. **Installation de Logiciels** — Navigateurs, multimédia (`vlc` + `vlc-plugins-all`), jeux (`prismlauncher`, Steam, Lutris, Heroic...), virtualisation (VirtualBox / Virt-Manager), développement, etc.
 
 ---
 

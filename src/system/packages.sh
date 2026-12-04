@@ -25,7 +25,8 @@ function usefull_package() {
         ntfs-3g
         dosfstools
         exfatprogs
-        fuse
+        fuse2
+        fuse3
         gvfs
         bash-completion
         ffmpegthumbs

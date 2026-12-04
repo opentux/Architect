@@ -17,7 +17,7 @@ function endscript() {
         eval_gettext "Uploading log file to pastebin..."; echo
 
         # Upload the log and capture the URL
-        local -r url="$(curl -s -F 'file=@'"${LOG_FILE}" https://0x0.st)"
+        local -r url="$(curl -s -A "architect-script/1.0" -F 'file=@'"${LOG_FILE}" https://0x0.st)"
 
         # Display the pastebin URL
         eval_gettext "Log file uploaded to \${url}"; echo

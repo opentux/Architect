@@ -7,8 +7,8 @@ function install_aur() {
 
     # Define AUR helpers and their respective Git URLs
     local -r aur_helpers=("yay" "paru")
-    local -r aur_repos=("https://aur.archlinux.org/yay-bin.git" "https://aur.archlinux.org/paru.git")
-    local -r aur_dirs=("yay-bin" "paru")
+    local -r aur_repos=("https://aur.archlinux.org/yay-bin.git" "https://aur.archlinux.org/paru-bin.git")
+    local -r aur_dirs=("yay-bin" "paru-bin")
 
     local choice=""
     local index=-1
@@ -30,7 +30,7 @@ function install_aur() {
     export AUR="${aur_helpers[$index]}"
 
     # Install the chosen AUR helper if not already installed
-    if ! pacman -Qi "$AUR" &>/dev/null; then
+    if ! command -v "$AUR" &>/dev/null; then
         local dir="${aur_dirs[$index]}"
         exec_log "git clone ${aur_repos[$index]}" "$(eval_gettext "Cloning $dir")"
 

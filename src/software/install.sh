@@ -28,11 +28,10 @@ function set_software_list() {
         ["LibreOffice fr"]="libreoffice-fresh libreoffice-fresh-fr"
         ["OnlyOffice"]="onlyoffice-bin"
         ["Audacity"]="audacity"
-        ["Kazam"]="kazam"
         ["Visual Studio Code"]="visual-studio-code-bin"
         ["Visual Studio Code Open Source"]="code"
         ["Virtualbox"]="virtualbox virtualbox-host-dkms virtualbox-guest-iso"
-        ["Virtmanager"]="qemu-full virt-manager virt-viewer dnsmasq vde2 bridge-utils openbsd-netcat dmidecode libguestfs"
+        ["Virtmanager"]="qemu-full libvirt virt-manager virt-viewer dnsmasq vde2 openbsd-netcat dmidecode libguestfs nftables"
         ["CrossOver"]="crossover"
     )
 
@@ -52,7 +51,7 @@ function set_software_list() {
     video_list=(
         ["Kdenlive"]="kdenlive"
         ["OBS Studio"]="obs-studio"
-        ["VLC"]="vlc"
+        ["VLC"]="vlc vlc-plugins-all"
         ["MPV"]="mpv"
     )
 
@@ -70,7 +69,7 @@ function set_software_list() {
         ["Steam"]="steam"
         ["Lutris"]="lutris wine-staging"
         ["Heroic Games Launcher (Epic Games, GOG, etc.)"]="heroic-games-launcher-bin"
-        ["Prism Launcher (Minecraft)"]="prismlauncher-qt5 jdk8-openjdk"
+        ["Prism Launcher (Minecraft)"]="prismlauncher jdk8-openjdk"
         ["ProtonUp QT"]="protonup-qt"
         ["Goverlay"]="goverlay lib32-mangohud"
         ["Gamemode"]="gamemode lib32-gamemode"
@@ -151,13 +150,13 @@ function install_software() {
 
     # Open Razer
     if [[ "${packages}" =~ "openrazer-daemon" ]]; then
-        exec_log "sudo usermod -aG plugdev $(whoami)" "$(eval_gettext "Add the current user to the plugdev group")"
+        exec_log "sudo usermod -aG openrazer $(whoami)" "$(eval_gettext "Add the current user to the openrazer group")"
     fi
 
     # VirtualBox
     if [[ "${packages}" =~ "virtualbox" ]]; then
         exec_log "sudo usermod -aG vboxusers $(whoami)" "$(eval_gettext "Add the current user to the vboxusers group")"
-        exec_log "sudo systemctl enable vboxweb.service" "$(eval_gettext "Enable vboxweb")"
+        exec_log "echo 'options kvm enable_virt_at_load=0' | sudo tee /etc/modprobe.d/kvm.conf > /dev/null" "$(eval_gettext "Configure KVM compatibility for VirtualBox (Linux 6.12+)")"
     fi
 
     # Virt-Manager
@@ -165,8 +164,12 @@ function install_software() {
         exec_log "sudo usermod -aG libvirt $(whoami)" "$(eval_gettext "Add the current user to the libvirt group")"
         exec_log "sudo usermod -aG kvm $(whoami)" "$(eval_gettext "Add the current user to the kvm group")"
 
+        exec_log "sudo systemctl disable --now libvirtd.service libvirtd.socket 2>/dev/null || true" "$(eval_gettext "Disable monolithic libvirtd to avoid conflicts")"
+
         local virt_sockets="virtqemud.socket virtnetworkd.socket virtstoraged.socket virtnodedevd.socket virtsecretd.socket virtnwfilterd.socket virtproxyd.socket"
         exec_log "sudo systemctl enable --now ${virt_sockets}" "$(eval_gettext "Enable modular libvirt sockets")"
+        exec_log "sudo virsh net-autostart default" "$(eval_gettext "Enable autostart for default libvirt network")"
+        exec_log "sudo virsh net-info default | grep -q 'Active:.*yes' || sudo virsh net-start default" "$(eval_gettext "Start default libvirt network")"
 
         # -- Open relevant ports if firewalld is installed
         if command -v firewall-cmd >/dev/null 2>&1; then

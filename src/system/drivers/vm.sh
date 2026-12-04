@@ -28,9 +28,6 @@ function vm_drivers() {
         # Enable VirtualBox guest service
         exec_log "sudo systemctl enable vboxservice" "$(eval_gettext "activation of vboxservice")"
 
-        # Start VirtualBox client tools for resolution/sync
-        exec_log "sudo VBoxClient-all" "$(eval_gettext "activation of VBoxClient-all")"
-
     # Otherwise, assume QEMU or similar and install its agents
     else
         local -r inlst="
@@ -38,6 +35,8 @@ function vm_drivers() {
             qemu-guest-agent
         "
         install_lst "${inlst}"
+
+        exec_log "sudo systemctl enable qemu-guest-agent.service" "$(eval_gettext "Enabling qemu-guest-agent service")"
     fi
 
     # Remove virt-what after use to keep the system clean

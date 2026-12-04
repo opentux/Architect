@@ -8,7 +8,6 @@ function bluetooth() {
     if ask_question "$(eval_gettext "Do you want to use Bluetooth?")"; then
         local -r inlst="
             bluez
-            bluez-plugins
             bluez-utils
             bluez-hid2hci
             bluez-libs
