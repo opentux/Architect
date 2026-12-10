@@ -78,8 +78,7 @@ fi
 export LOG_FILE="$SCRIPT_DIR/logfile_$(date "+%Y%m%d-%H%M%S").log"
 
 # Detect the boot loader
-# Detect the boot loader
-if [[ -d "/boot/loader/entries" ]]; then
+if [[ -d "/boot/loader/entries" ]] || [[ -d "/efi/loader/entries" ]]; then
     export BOOT_LOADER="systemd-boot"
 elif [[ -f "/boot/grub/grub.cfg" ]] || [[ -d "/boot/grub" ]]; then
     export BOOT_LOADER="grub"

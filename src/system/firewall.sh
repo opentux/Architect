@@ -28,6 +28,7 @@ function firewall() {
                     # Remove SSH and DHCPv6-Client services from the default firewall zone (optional)
                     sudo firewall-cmd --remove-service="ssh" --permanent &> /dev/null
                     sudo firewall-cmd --remove-service="dhcpv6-client" --permanent &> /dev/null
+                    sudo firewall-cmd --reload &> /dev/null
                     
                     # Inform the user that Firewalld is set up
                     echo "Firewalld has been installed and enabled."
@@ -43,7 +44,7 @@ function firewall() {
                     sudo systemctl enable --now ufw.service &> /dev/null
                     
                     # Activate ufw (by default, it may block all incoming connections except SSH)
-                    sudo ufw enable
+                    sudo ufw --force enable
                     
                     # Inform the user that UFW is set up
                     echo "UFW has been installed and enabled."

@@ -52,7 +52,7 @@ function install_aur() {
         yay)
             exec_log "yay -Y --gendb" "$(eval_gettext "Generating DB for $AUR")"
             exec_log "yay -Y --devel --save" "$(eval_gettext "Auto-updating Git-based AUR packages")"
-            exec_log "sed -i 's/\"sudoloop\": false,/\"sudoloop\": true,/' ~/.config/yay/config.json" \
+            exec_log "yay -Y --sudoloop --save" \
                 "$(eval_gettext "Enabling SudoLoop option for yay")"
             ;;
         paru)

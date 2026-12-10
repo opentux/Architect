@@ -69,7 +69,7 @@ function set_software_list() {
         ["Steam"]="steam"
         ["Lutris"]="lutris wine-staging"
         ["Heroic Games Launcher (Epic Games, GOG, etc.)"]="heroic-games-launcher-bin"
-        ["Prism Launcher (Minecraft)"]="prismlauncher jdk8-openjdk"
+        ["Prism Launcher (Minecraft)"]="prismlauncher jdk8-openjdk jdk21-openjdk"
         ["ProtonUp QT"]="protonup-qt"
         ["Goverlay"]="goverlay lib32-mangohud"
         ["Gamemode"]="gamemode lib32-gamemode"

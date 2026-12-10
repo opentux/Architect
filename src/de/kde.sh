@@ -29,15 +29,13 @@ function install_kde() {
     # Call the install_lst function to install the listed applications
     install_lst "${inlst}"
 
-    # Check if the SDDM configuration file exists
-    if [ ! -f /etc/sddm.conf ]; then
-        # Create the SDDM configuration file if it doesn't exist
-        exec_log "sudo touch /etc/sddm.conf" "$(eval_gettext "Creating /etc/sddm.conf")"
-    fi
+    # Configure SDDM Breeze theme and Numlock via a drop-in file
+    exec_log "sudo mkdir -p /etc/sddm.conf.d" "$(eval_gettext "Creating /etc/sddm.conf.d")"
+    exec_log "sudo tee /etc/sddm.conf.d/architect.conf > /dev/null << 'EOF'
+[Theme]
+Current=breeze
 
-    # Set the Breeze theme for SDDM
-    exec_log "echo -e '[Theme]\nCurrent=breeze' | sudo tee -a /etc/sddm.conf" "$(eval_gettext "Setting Breeze theme for SDDM")"
-
-    # Enable Numlock for SDDM
-    exec_log "echo -e '[General]\nNumlock=on' | sudo tee -a /etc/sddm.conf" "$(eval_gettext "Setting Numlock=on for SDDM")"
+[General]
+Numlock=on
+EOF" "$(eval_gettext "Configuring SDDM theme and Numlock")"
 }

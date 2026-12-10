@@ -8,7 +8,7 @@ function shell_config() {
 
     # Declare an associative array mapping command names to their implementations
     declare -A cmd_map=(
-        [fix-key]="sudo rm /var/lib/pacman/sync/* && \
+        [fix-key]="sudo rm -f /var/lib/pacman/sync/* && \
 sudo rm -rf /etc/pacman.d/gnupg/* && \
 sudo pacman-key --init && \
 sudo pacman-key --populate && \
@@ -75,9 +75,11 @@ EOF" "$(eval_gettext "Creating /usr/bin/${name}")"
 
             # Optionally install oh-my-zsh
             if ask_question "$(eval_gettext "Do you want to install oh-my-zsh?")"; then
-                eval_gettext "Installing oh-my-zsh..."; echo
-                git clone https://github.com/ohmyzsh/ohmyzsh.git "${HOME}/.oh-my-zsh"
-                cp "${HOME}/.oh-my-zsh/templates/zshrc.zsh-template" "${HOME}/.zshrc"
+                if [[ ! -d "${HOME}/.oh-my-zsh" ]]; then
+                    eval_gettext "Installing oh-my-zsh..."; echo
+                    git clone https://github.com/ohmyzsh/ohmyzsh.git "${HOME}/.oh-my-zsh"
+                    cp "${HOME}/.oh-my-zsh/templates/zshrc.zsh-template" "${HOME}/.zshrc"
+                fi
             fi
             ;;
         fish)
