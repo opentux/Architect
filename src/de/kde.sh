@@ -24,18 +24,23 @@ function install_kde() {
         kcalc
         plasma-systemmonitor
         kwalletmanager
+        plasma-login-manager
     "
 
     # Call the install_lst function to install the listed applications
     install_lst "${inlst}"
 
-    # Configure SDDM Breeze theme and Numlock via a drop-in file
-    exec_log "sudo mkdir -p /etc/sddm.conf.d" "$(eval_gettext "Creating /etc/sddm.conf.d")"
-    exec_log "sudo tee /etc/sddm.conf.d/architect.conf > /dev/null << 'EOF'
-[Theme]
-Current=breeze
+    # Disable legacy SDDM if enabled and enable Plasma Login Manager
+    if systemctl is-enabled sddm.service &>/dev/null; then
+        exec_log "sudo systemctl disable sddm.service" "$(eval_gettext "Disabling SDDM service")"
+    fi
+    exec_log "sudo systemctl enable plasmalogin.service" "$(eval_gettext "Enabling Plasma Login Manager service")"
 
-[General]
-Numlock=on
-EOF" "$(eval_gettext "Configuring SDDM theme and Numlock")"
+    # Enable NumLock on startup for Plasma Login Manager
+    exec_log "sudo mkdir -p /var/lib/plasmalogin/.config/kdedefaults" "$(eval_gettext "Creating Plasma Login Manager config directory")"
+    exec_log "sudo tee /var/lib/plasmalogin/.config/kdedefaults/kcminputrc > /dev/null << 'EOF'
+[Keyboard]
+NumLock=0
+EOF" "$(eval_gettext "Enabling NumLock for Plasma Login Manager")"
+    exec_log "sudo chown -R plasmalogin:plasmalogin /var/lib/plasmalogin" "$(eval_gettext "Setting ownership for Plasma Login Manager config")"
 }
