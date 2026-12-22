@@ -51,11 +51,11 @@ At the end of the script, you can delete the ~/Architect folder.
 ## 🧩 Features Overview
 
 1. **Pacman Setup** — Optimized package manager (parallel downloads, color, etc.)
-2. **Shell Aliases** — Fast commands like:
-   - `update-arch`
-   - `clean-arch`
-   - `fix-key`
-   - `update-mirrors`
+2. **Shell Helpers (`/usr/bin`)** — Fast commands like:
+   - `update-arch` — Full system & AUR upgrade
+   - `clean-arch` — Cleans interrupted `download-*` files, prunes pacman cache (`paccache -r` / `-ruk0`), cleans AUR cache (`yay -Sca` / `paru` clone cache), removes orphans, and vacuums old systemd journal logs
+   - `fix-key` — Resets and repopulates Arch Linux pacman keyrings
+   - `update-mirrors` — Optimizes mirrorlist via `rate-mirrors`
 3. **Scheduler Optimization** — Low Latency Scheduler for Gaming and Desktop.
 4. **Zram Install and Configuration** — Better settings for Zram
 5. **GPU Configuration** — NVIDIA/AMD/Intel setup.
@@ -63,7 +63,28 @@ At the end of the script, you can delete the ~/Architect folder.
 7. **Dependencies & Multimedia Codecs** — Installation of essential environment tools (fonts, codecs, FUSE 2/3 for AppImages, system utilities).
 8. **Shell Configuration** — Optional setup and customization of Fish, or Zsh.
 9. **Optional Components** — Printers, Firewall, Bluetooth, Sound, etc.
-10. **Extra Software** — Browsers, games (`prismlauncher`, Steam, Lutris, Heroic...), virtualization (VirtualBox / Virt-Manager), media tools (`vlc` with `vlc-plugins-all`), and more.
+10. **Extra Software** — Browsers, games (`prismlauncher` with Java 8 & 21, Steam, Lutris, Heroic...), virtualization (VirtualBox / Virt-Manager), media tools (`vlc` with `vlc-plugins-all`), and more.
+
+---
+
+## 🔧 Fork Updates & Fixes
+
+Changes applied since taking over this fork to keep full compatibility with current Arch Linux releases:
+
+- **KDE Plasma Login Manager:** Replaced legacy SDDM with the official `plasma-login-manager` (`plasmalogin.service`), with NumLock enabled via `/var/lib/plasmalogin/.config/kdedefaults/kcminputrc`.
+- **Virtualization:**
+  - **Virt-Manager / KVM:** Explicitly installs `libvirt` and `nftables`, removes dropped `bridge-utils`, disables legacy `libvirtd` to avoid conflicts with modular sockets, and enables/starts the `default` NAT network automatically.
+  - **VirtualBox:** Adds `/etc/modprobe.d/kvm.conf` (`options kvm enable_virt_at_load=0`) for Linux 6.12+ KVM compatibility and removes unnecessary `vboxweb.service`.
+  - **VM Guest (`vm_drivers`):** Removes broken `sudo VBoxClient-all` call and enables `qemu-guest-agent.service` on QEMU guests.
+- **Enhanced `clean-arch` Helper:** Safely removes interrupted `download-*` directories, manages pacman rollback cache via `paccache -r` + `paccache -ruk0`, cleans AUR cache separately (`yay -Sca` / `paru` clone cache), removes orphans, and vacuums systemd journals (`2weeks`).
+- **Updated Packages & Drivers:**
+  - Removed deprecated/merged packages (`libva-mesa-driver`, `lib32-libva-mesa-driver`, `bluez-plugins`, `nautilus-sendto`, `kazam`, `bridge-utils`).
+  - Updated `fuse` → `fuse2` + `fuse3` (AppImage + modern FUSE), `prismlauncher-qt5` → `prismlauncher` (`jdk8-openjdk` + `jdk21-openjdk`), `vlc` → `vlc` + `vlc-plugins-all`, and `paru` → `paru-bin`.
+  - Fixed OpenRazer user group (`plugdev` → `openrazer`).
+- **System & Reliability Hardening:**
+  - Fixed `sysctl` tweaks (removed unsupported `kernel.unprivileged_userns_clone`, made `-kernel.split_lock_mitigate = 0` safe on all CPUs, removed duplicate call that overwrote ZRAM swappiness).
+  - Switched `grub-btrfsd` configuration to a proper systemd drop-in (`/etc/systemd/system/grub-btrfsd.service.d/override.conf`).
+  - Added `/efi/loader/entries` detection for `systemd-boot`, native `yay -Y --sudoloop --save`, `firewall-cmd --reload` / `ufw --force enable`, safer `fix-key` (`rm -f`) & `oh-my-zsh` checks, NVIDIA DMI guard, `ln -sf` for `61-gdm.rules`, and an explicit User-Agent for `0x0.st` log uploads.
 
 ---
 
@@ -130,11 +151,11 @@ sudo pacman -S --needed git base-devel \
 ## 🧩 Fonctions Principales
 
 1. **Configurer Pacman** — Amélioration du gestionnaire de paquets.
-2. **Ajout d'Aliases** — Commandes utiles :
-   - `update-arch`
-   - `clean-arch`
-   - `fix-key`
-   - `update-mirrors`
+2. **Commandes utilitaires (`/usr/bin`)** — Raccourcis rapides :
+   - `update-arch` — Mise à jour complète système + AUR
+   - `clean-arch` — Supprime les téléchargements `download-*` interrompus, nettoie le cache pacman (`paccache -r` / `-ruk0`), le cache AUR (`yay -Sca` / cache `paru`), les dépendances orphelines et les vieux journaux systemd
+   - `fix-key` — Réinitialise et recharge les clés pacman
+   - `update-mirrors` — Optimise la mirrorlist via `rate-mirrors`
 3. **optimisation du scheduler** — Ordonnanceur Faible Latence Pour Jeux et Bureau.
 4. **Zram installation et Configuration** — Amélioration de la configuration de Zram.
 5. **Configuration GPU** — Support complet pour NVIDIA, AMD, Intel.
@@ -142,7 +163,28 @@ sudo pacman -S --needed git base-devel \
 7. **Dépendances et Codecs multimédia** — Installation de l'environnement de base (polices, codecs, FUSE 2/3 pour les AppImages, outils systèmes).
 8. **Configuration du Shell** — Installation et personnalisation optionnelle et au choix de Fish ou Zsh.
 9. **Composants Optionnels** — Imprimantes, Firewall, Bluetooth, Audio, etc.
-10. **Installation de Logiciels** — Navigateurs, multimédia (`vlc` + `vlc-plugins-all`), jeux (`prismlauncher`, Steam, Lutris, Heroic...), virtualisation (VirtualBox / Virt-Manager), développement, etc.
+10. **Installation de Logiciels** — Navigateurs, multimédia (`vlc` + `vlc-plugins-all`), jeux (`prismlauncher` avec Java 8 & 21, Steam, Lutris, Heroic...), virtualisation (VirtualBox / Virt-Manager), développement, etc.
+
+---
+
+## 🔧 Nouveautés & correctifs du fork
+
+Modifications apportées depuis la reprise du projet pour maintenir la compatibilité avec les versions actuelles d'Arch Linux :
+
+- **KDE Plasma Login Manager :** Remplacement de SDDM par le paquet officiel `plasma-login-manager` (`plasmalogin.service`), avec activation du verrouillage numérique via `/var/lib/plasmalogin/.config/kdedefaults/kcminputrc`.
+- **Virtualisation :**
+  - **Virt-Manager / KVM :** Ajout explicite de `libvirt` et `nftables`, suppression de `bridge-utils` (retiré des dépôts), désactivation de `libvirtd` pour éviter tout conflit avec les sockets modulaires, et activation/démarrage automatique du réseau NAT `default`.
+  - **VirtualBox :** Ajout de `/etc/modprobe.d/kvm.conf` (`options kvm enable_virt_at_load=0`) pour la compatibilité KVM sous Linux 6.12+ et suppression de `vboxweb.service`.
+  - **Invité VM (`vm_drivers`) :** Suppression de l'appel cassé `sudo VBoxClient-all` et activation de `qemu-guest-agent.service` sous QEMU.
+- **Commande `clean-arch` améliorée :** Suppression sûre des dossiers `download-*` interrompus, gestion du cache pacman via `paccache -r` (garde 3 versions pour rollback) + `paccache -ruk0`, nettoyage dédié du cache AUR (`yay -Sca` / clones `paru`), suppression des orphelins et nettoyage du journal systemd (`2weeks`).
+- **Paquets & pilotes mis à jour :**
+  - Retrait des paquets fusionnés/supprimés (`libva-mesa-driver`, `lib32-libva-mesa-driver`, `bluez-plugins`, `nautilus-sendto`, `kazam`, `bridge-utils`).
+  - Passage de `fuse` → `fuse2` + `fuse3` (AppImage + FUSE moderne), `prismlauncher-qt5` → `prismlauncher` (`jdk8-openjdk` + `jdk21-openjdk`), `vlc` → `vlc` + `vlc-plugins-all`, et `paru` → `paru-bin`.
+  - Correction du groupe utilisateur OpenRazer (`plugdev` → `openrazer`).
+- **Fiabilité & système :**
+  - Correction de `sysctl` (retrait de `kernel.unprivileged_userns_clone`, `-kernel.split_lock_mitigate = 0` compatible tous CPU, suppression du doublon qui écrasait le `swappiness` ZRAM).
+  - Configuration `grub-btrfsd` via un drop-in systemd propre (`/etc/systemd/system/grub-btrfsd.service.d/override.conf`).
+  - Détection `systemd-boot` étendue à `/efi/loader/entries`, `yay -Y --sudoloop --save`, `firewall-cmd --reload` / `ufw --force enable`, sécurisation de `fix-key` (`rm -f`) et du clone `oh-my-zsh`, garde DMI NVIDIA, `ln -sf` pour `61-gdm.rules`, et User-Agent explicite pour l'upload `0x0.st`.
 
 ---
 

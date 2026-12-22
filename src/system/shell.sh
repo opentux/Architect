@@ -19,10 +19,43 @@ sudo pacman --noconfirm -Su"
     )
 
     # Add the clean-arch command based on the chosen AUR helper
+    local aur_cache_clean=""
+    local aur_orphan_clean=""
     if [[ "${aur_helper}" == "yay" ]]; then
-        cmd_map[clean-arch]="sudo rm -rf /var/cache/pacman/pkg/download-* && yay -Sc && yay -Yc"
+        aur_cache_clean="yay -Sca --noconfirm"
+        aur_orphan_clean="yay -Yc --noconfirm"
     elif [[ "${aur_helper}" == "paru" ]]; then
-        cmd_map[clean-arch]="sudo rm -rf /var/cache/pacman/pkg/download-* && paru -Sc && paru -c"
+        aur_cache_clean='if [[ -d "${XDG_CACHE_HOME:-$HOME/.cache}/paru/clone" ]]; then
+    find "${XDG_CACHE_HOME:-$HOME/.cache}/paru/clone" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
+fi'
+        aur_orphan_clean="paru -c --noconfirm"
+    fi
+
+    if [[ -n "${aur_cache_clean}" ]]; then
+        cmd_map[clean-arch]="# 1. Remove interrupted/corrupted pacman temporary downloads
+echo \":: Cleaning temporary pacman download files...\"
+sudo find /var/cache/pacman/pkg/ -maxdepth 1 -name \"download-*\" -exec rm -rf {} +
+
+# 2. Clean pacman package cache (keep last 3 versions for rollback, remove uninstalled)
+echo \":: Cleaning pacman package cache...\"
+if command -v paccache &>/dev/null; then
+    sudo paccache -r
+    sudo paccache -ruk0
+else
+    sudo pacman -Sc --noconfirm
+fi
+
+# 3. Clean AUR build cache
+echo \":: Cleaning AUR cache...\"
+${aur_cache_clean}
+
+# 4. Remove orphaned dependencies
+echo \":: Removing orphaned dependencies...\"
+${aur_orphan_clean}
+
+# 5. Vacuum old systemd journal logs (keep last 2 weeks)
+echo \":: Cleaning old systemd journal logs...\"
+sudo journalctl --vacuum-time=2weeks"
     fi
 
     # 2. Create or recreate executable scripts in /usr/bin for each command
