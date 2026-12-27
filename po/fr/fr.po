@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: Architect V2.0.4\n"
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-01-17 16:32+0100\n"
-"PO-Revision-Date: 2026-01-17 10:00+0100\n"
+"PO-Revision-Date: 2026-12-27 09:30+0100\n"
 "Last-Translator: Gemini Architect Partner\n"
 "Language-Team: French\n"
 "Language: fr\n"
@@ -240,18 +240,28 @@ msgstr "Désactivation des règles GDM pour déverrouiller Wayland"
 
 #: src/de/kde.sh:35
 #, sh-format
-msgid "Creating /etc/sddm.conf"
-msgstr "Création de /etc/sddm.conf"
+msgid "Disabling SDDM service"
+msgstr "Désactivation du service SDDM"
 
-#: src/de/kde.sh:39
+#: src/de/kde.sh:37
 #, sh-format
-msgid "Setting Breeze theme for SDDM"
-msgstr "Mise en place du thème Breeze pour SDDM"
+msgid "Enabling Plasma Login Manager service"
+msgstr "Activation du service Plasma Login Manager"
 
-#: src/de/kde.sh:42
+#: src/de/kde.sh:40
 #, sh-format
-msgid "Setting Numlock=on for SDDM"
-msgstr "Mise en place de Numlock=on pour SDDM"
+msgid "Creating Plasma Login Manager config directory"
+msgstr "Création du répertoire de configuration de Plasma Login Manager"
+
+#: src/de/kde.sh:44
+#, sh-format
+msgid "Enabling NumLock for Plasma Login Manager"
+msgstr "Activation du verrouillage numérique pour Plasma Login Manager"
+
+#: src/de/kde.sh:45
+#, sh-format
+msgid "Setting ownership for Plasma Login Manager config"
+msgstr "Définition des permissions de configuration pour Plasma Login Manager"
 
 #: src/de/xfce4.sh:49
 #, sh-format
@@ -384,35 +394,50 @@ msgstr "Activation de arch-update.timer"
 msgid "Enable arch-update tray"
 msgstr "Activation du plateau arch-update"
 
-#: src/software/install.sh:154
+#: src/software/install.sh:153
 #, sh-format
-msgid "Add the current user to the plugdev group"
-msgstr "Ajout de l'utilisateur actuel au groupe plugdev"
+msgid "Add the current user to the openrazer group"
+msgstr "Ajout de l'utilisateur actuel au groupe openrazer"
 
-#: src/software/install.sh:159
+#: src/software/install.sh:158
 #, sh-format
 msgid "Add the current user to the vboxusers group"
 msgstr "Ajout de l'utilisateur actuel au groupe vboxusers"
 
-#: src/software/install.sh:160
+#: src/software/install.sh:159
 #, sh-format
-msgid "Enable vboxweb"
-msgstr "Activation de vboxweb"
+msgid "Configure KVM compatibility for VirtualBox (Linux 6.12+)"
+msgstr "Configuration de la compatibilité KVM pour VirtualBox (Linux 6.12+)"
 
-#: src/software/install.sh:165
+#: src/software/install.sh:164
 #, sh-format
 msgid "Add the current user to the libvirt group"
 msgstr "Ajout de l'utilisateur actuel au groupe libvirt"
 
-#: src/software/install.sh:166
+#: src/software/install.sh:165
 #, sh-format
 msgid "Add the current user to the kvm group"
 msgstr "Ajout de l'utilisateur actuel au groupe kvm"
 
 #: src/software/install.sh:167
 #, sh-format
-msgid "Enable libvirtd"
-msgstr "Activation de libvirtd"
+msgid "Disable monolithic libvirtd to avoid conflicts"
+msgstr "Désactivation du service monolithique libvirtd pour éviter les conflits"
+
+#: src/software/install.sh:170
+#, sh-format
+msgid "Enable modular libvirt sockets"
+msgstr "Activation des sockets modulaires libvirt"
+
+#: src/software/install.sh:171
+#, sh-format
+msgid "Enable autostart for default libvirt network"
+msgstr "Activation du démarrage automatique du réseau libvirt par défaut"
+
+#: src/software/install.sh:172
+#, sh-format
+msgid "Start default libvirt network"
+msgstr "Démarrage du réseau libvirt par défaut"
 
 #: src/software/install.sh:193
 #, sh-format
@@ -523,8 +548,8 @@ msgstr "Mise à jour de GRUB"
 
 #: src/system/config/aur.sh:6
 #, sh-format
-msgid "Installing git"
-msgstr "Installation de git"
+msgid "Installing base-devel"
+msgstr "Installation de base-devel"
 
 #: src/system/config/aur.sh:18
 #, sh-format
@@ -792,10 +817,10 @@ msgstr "Activation du service cups"
 msgid "activation of vboxservice"
 msgstr "Activation du vboxservice"
 
-#: src/system/drivers/vm.sh:32
+#: src/system/drivers/vm.sh:39
 #, sh-format
-msgid "activation of VBoxClient-all"
-msgstr "Activation de VBoxClient-all"
+msgid "Enabling qemu-guest-agent service"
+msgstr "Activation du service qemu-guest-agent"
 
 #: src/system/firewall.sh:8
 #, sh-format
@@ -829,6 +854,11 @@ msgid "Enable grub-btrfsd"
 msgstr "Activation de grub-btrfsd"
 
 #: src/system/grub-btrfs.sh:19
+#, sh-format
+msgid "Creating grub-btrfsd drop-in directory"
+msgstr "Création du répertoire drop-in pour grub-btrfsd"
+
+#: src/system/grub-btrfs.sh:24
 #, sh-format
 msgid "setup grub-btrfsd for timeshift"
 msgstr "Configuration de grub-btrfsd pour timeshift"
