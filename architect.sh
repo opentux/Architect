@@ -69,6 +69,10 @@ fi
 # Prompt for sudo and test privileges
 if sudo -v; then
     echo; eval_gettext "\${GREEN}Root privileges granted\${RESET}"; echo
+    # Keep sudo timestamp alive until the script exits
+    ( while true; do sleep 60; sudo -n true 2>/dev/null || exit; done ) &
+    SUDO_KEEPALIVE_PID=$!
+    trap 'kill "$SUDO_KEEPALIVE_PID" 2>/dev/null || true' EXIT
 else
     echo; eval_gettext "\${RED}Root privileges denied\${RESET}"; echo
     exit 1

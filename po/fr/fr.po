@@ -767,10 +767,10 @@ msgstr "GPU NVIDIA Legacy détecté. Installation des pilotes 550xx."
 msgid "Modern NVIDIA GPU detected. Installing Open-DKMS drivers."
 msgstr "GPU NVIDIA moderne détecté. Installation des pilotes Open-DKMS."
 
-#: src/system/drivers/nvidia.sh:132
+#: src/system/drivers/nvidia.sh:108
 #, sh-format
-msgid "Do you want to install CUDA ?"
-msgstr "Voulez-vous installer CUDA ?"
+msgid "Do you want to install CUDA (${RED}say No if unsure${RESET}) ?"
+msgstr "Voulez-vous installer CUDA (${RED}dites Non si vous n'êtes pas sûr${RESET}) ?"
 
 #: src/system/drivers/nvidia.sh:137
 #, sh-format

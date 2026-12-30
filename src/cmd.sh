@@ -29,7 +29,7 @@ function exec() {
         eval "${command}" >>"${LOG_FILE}" 2>&1 &
         job_pid=$!
         progress_dots
-        wait -n
+        wait "$job_pid"
         exit_status "${comment}"
     fi
 }

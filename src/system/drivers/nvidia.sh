@@ -105,7 +105,7 @@ function nvidia_drivers() {
     nvidia_intel
 
     # Optional CUDA installation
-    if ask_question "$(eval_gettext "Do you want to install CUDA (${RED}say No if unsure${RESET}) ?")"; then
+    if ask_question "$(eval_gettext "Do you want to install CUDA (\${RED}say No if unsure\${RESET}) ?")"; then
         install_one "cuda"
     fi
 

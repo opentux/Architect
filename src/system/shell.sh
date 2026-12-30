@@ -15,8 +15,12 @@ sudo pacman-key --populate && \
 sudo pacman -Sy --noconfirm archlinux-keyring && \
 sudo pacman --noconfirm -Su"
         [update-arch]="${aur_helper} -Syu"
-        [update-grub]="sudo grub-mkconfig -o /boot/grub/grub.cfg"
     )
+
+    # Only create update-grub helper when GRUB is used
+    if [[ "${BOOT_LOADER}" == "grub" ]]; then
+        cmd_map[update-grub]="sudo grub-mkconfig -o /boot/grub/grub.cfg"
+    fi
 
     # Add the clean-arch command based on the chosen AUR helper
     local aur_cache_clean=""
@@ -85,7 +89,7 @@ EOF" "$(eval_gettext "Creating /usr/bin/${name}")"
         choice="${choice,,}"  # convert to lowercase
     done
 
-    eval_gettext "${GREEN}You chose ${choice}${RESET}"; echo
+    eval_gettext "\${GREEN}You chose \${choice}\${RESET}"; echo
 
     case "${choice}" in
         bash)
